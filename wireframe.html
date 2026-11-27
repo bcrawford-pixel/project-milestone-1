@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wireframe | Benjamin Crawford</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body class="wireframe-page">
   <div id="page">
@@ -15,54 +16,62 @@
 
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="projects.html">Project</a>
-      <a href="about.html">About</a>
+      <a href="projects.html">Game Development</a>
+      <a href="about.html">About &amp; Contact</a>
     </nav>
 
     <main class="page-main">
-      <section class="hero-grid">
+      <section class="hero-grid" aria-labelledby="wireframe-welcome">
         <div class="feature-card">
-          <h2>Welcome</h2>
+          <h2 id="wireframe-welcome">Welcome</h2>
           <p>I enjoy playing video games.</p>
           <p>Benjamin Crawford is a web student building a refined, responsive project portfolio.</p>
+          <button type="button" id="toggle-bio-btn" class="btn-secondary" aria-expanded="false" aria-controls="extra-bio">
+            More About Me
+          </button>
+          <p id="extra-bio" hidden>
+            Aspiring web and game developer focusing on accessible layouts, clean code, and interactive experiences.
+          </p>
         </div>
 
-        <div class="placeholder-box">
+        <div class="placeholder-box" role="img" aria-label="Placeholder for image of a kid playing video games">
           <div>
-            <div>Image</div>
-            <div>of a kid playing video games.</div>
+            <div>Image Placeholder</div>
+            <div>Kid playing video games</div>
           </div>
         </div>
       </section>
 
-      <section class="content-grid">
+      <section class="content-grid" aria-labelledby="wireframe-games">
         <div class="content-card">
-          <h2>Video games</h2>
-          <h3>Favorite video games</h3>
+          <h2 id="wireframe-games">Video Games</h2>
+          <h3>Favorite Video Games</h3>
           <ul class="card-list">
             <li>Marvel's Wolverine</li>
             <li>God of War</li>
-            <li>Marvel's Spider-man</li>
+            <li>Marvel's Spider-Man</li>
           </ul>
         </div>
 
         <div class="info-stack">
           <div class="small-card">
-            <h2>About Me</h2>
-            <p>I'm an inspired web and game developer.</p>
+            <h2>About</h2>
+            <p>Aspiring web and game developer.</p>
           </div>
 
           <div class="small-card">
             <h2>Featured Work</h2>
-            <p>About Me</p>
-            <p>My Hobbies</p>
-            <p>My Favorite Hobby</p>
+            <p>Responsive layouts</p>
+            <p>Game development skills</p>
+            <p>Accessible contact form</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>Created by Benjamin Crawford.</footer>
+    <footer>
+      <p>&copy; 2026 Benjamin Crawford.</p>
+    </footer>
   </div>
 </body>
 </html>
