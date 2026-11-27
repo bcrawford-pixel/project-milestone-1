@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Development | Benjamin Crawford</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body class="project-page">
   <div id="page">
@@ -20,28 +21,38 @@
     </nav>
 
     <main class="page-main">
-      <section class="hero-grid">
+      <section class="hero-grid" aria-labelledby="creating-games-heading">
         <div class="feature-card">
-          <h2>Creating Games</h2>
+          <h2 id="creating-games-heading">Creating Games</h2>
           <p>I enjoy learning about game development and how games are made.</p>
           <p>Game development brings together creative ideas, storytelling, art, sound, and programming to create interactive experiences.</p>
         </div>
 
         <div class="image-box">
-          <!-- Fix -->
-          <img src="game-development.jpg" alt="Picture of game development"/>
+          <img
+            src="game-development.jpg"
+            alt="Game development workspace showing level design and interactive media"
+          />
         </div>
       </section>
 
-      <section class="content-grid">
+      <section class="content-grid" aria-labelledby="parts-heading">
         <div class="content-card">
-          <h2>Parts of Game Development</h2>
+          <h2 id="parts-heading">Parts of Game Development</h2>
           <h3>Skills used to make games</h3>
-          <ul class="card-list">
-            <li>Programming game mechanics</li>
-            <li>Designing characters and levels</li>
-            <li>Creating stories and player experiences</li>
-            <li>Testing and improving gameplay</li>
+
+          <div class="skill-filters" role="group" aria-label="Filter game development skills">
+            <button type="button" class="skill-filter-btn active" data-skill="all" aria-pressed="true">All</button>
+            <button type="button" class="skill-filter-btn" data-skill="code" aria-pressed="false">Programming</button>
+            <button type="button" class="skill-filter-btn" data-skill="design" aria-pressed="false">Design &amp; Story</button>
+            <button type="button" class="skill-filter-btn" data-skill="testing" aria-pressed="false">Testing</button>
+          </div>
+
+          <ul class="card-list" id="game-skills-list">
+            <li data-skill="code">Programming game mechanics</li>
+            <li data-skill="design">Designing characters and levels</li>
+            <li data-skill="design">Creating stories and player experiences</li>
+            <li data-skill="testing">Testing and improving gameplay</li>
           </ul>
         </div>
 
@@ -59,7 +70,9 @@
       </section>
     </main>
 
-    <footer>Created by Benjamin Crawford.</footer>
+    <footer>
+      <p>Created by Benjamin Crawford.</p>
+    </footer>
   </div>
 </body>
 </html>
