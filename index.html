@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home | Benjamin Crawford</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body class="home-page">
   <div id="page">
@@ -14,43 +15,50 @@
     </header>
 
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Project</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
     </nav>
 
     <main class="page-main">
-      <section class="hero-grid">
+      <section class="hero-grid" aria-labelledby="welcome-heading">
         <div class="feature-card">
-          <h2>Welcome</h2>
+          <h2 id="welcome-heading">Welcome</h2>
           <p>I enjoy playing video games.</p>
           <p>Benjamin Crawford is a web student with a growing interest in design, development, and digital storytelling.</p>
+          <button type="button" id="toggle-bio-btn" aria-expanded="false" aria-controls="extra-bio">
+            More About Me
+          </button>
+          <p id="extra-bio" hidden>
+            I'm an aspiring web and game developer exploring interactive layouts, front-end code, and engaging user experiences.
+          </p>
         </div>
 
         <div class="image-box">
-        <!-- Fix -->
-        <img src="character-playing-videogame.jpg" alt="A picture of a kid playing a videogame">
-
+          <img
+            src="character-playing-videogame.jpg"
+            alt="Young gamer focused on playing a video game"
+          />
         </div>
       </section>
 
-      <section class="content-grid">
+      <section class="content-grid" aria-labelledby="games-heading">
         <div class="content-card">
-        <!-- Fix (Either provide inner text or remove the tag if unused) -->
-        <h2>Video games</h2>
+          <h2 id="games-heading">Video Games</h2>
 
-          <h3>Favorite video games</h3>
-          <ul class="card-list">
-            <li>Marvel's Wolverine</li>
-            <li>God of War</li>
-            <li>Marvel's Spider-man</li>
+          <h3>Favorite Video Games</h3>
+          <ul class="card-list" id="game-list">
+            <li data-genre="action">Marvel's Wolverine</li>
+            <li data-genre="action">God of War</li>
+            <li data-genre="action">Marvel's Spider-Man</li>
           </ul>
         </div>
 
         <div class="info-stack">
           <div class="small-card">
             <h2>About</h2>
-            <p>I'm an inspired web and game developer.</p>
+            <p>Aspiring web and game developer focused on clean front-end craft.</p>
+            <a href="about.html">Read full bio</a>
           </div>
 
           <div class="small-card">
@@ -58,12 +66,15 @@
             <p>Creative design</p>
             <p>Responsive front-end layouts</p>
             <p>Game-inspired interfaces</p>
+            <a href="projects.html">View projects</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>Created by Benjamin Crawford.</footer>
+    <footer>
+      <p>Created by Benjamin Crawford.</p>
+    </footer>
   </div>
 </body>
 </html>
