@@ -3,88 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About & Contact - Portfolio</title>
+  <title>About &amp; Contact - Portfolio</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body class="about-page">
 
   <div id="page">
     <!-- SITE HEADER -->
     <header class="site-header">
-      <h1>Benjamin Crawford </h1>
+      <h1>Benjamin Crawford</h1>
       <p class="subtitle">Web Developer</p>
     </header>
 
-    <!-- NAVIGATION (Consistent Color Palette & Styling) -->
+    <!-- NAVIGATION -->
     <nav class="site-nav" aria-label="Main Navigation">
       <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="about.html" aria-current="page">About & Contact</a>
+      <a href="projects.html">Game Development</a>
+      <a href="about.html" aria-current="page">About &amp; Contact</a>
     </nav>
 
     <!-- MAIN PAGE CONTENT -->
     <main class="page-main">
-      
+
       <!-- ABOUT SECTION -->
-      <section class="content-card">
-        <h2>About Me</h2>
+      <section class="content-card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About Me</h2>
         <p>
-          I am a web developer focused on building accessible, performant, and beautifully 
-          designed web applications. My goal is to create inclusive digital environments 
+          I am a web developer focused on building accessible, performant, and beautifully
+          designed web applications. My goal is to create inclusive digital environments
           that provide an optimal experience for all users.
         </p>
       </section>
 
-      <!-- ACCESSIBLE CONTACT FORM (Gestalt: Common Region) -->
-      <section class="form-card">
-        <h2>Get in Touch</h2>
+      <!-- ACCESSIBLE CONTACT FORM -->
+      <section class="form-card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in Touch</h2>
 
-        <form class="contact-form" action="#" method="post" novalidate>
+        <form id="contact-form" class="contact-form" action="#" method="post" novalidate>
           <fieldset>
             <legend>Send a Message</legend>
 
-            <!-- GESTALT: PROXIMITY (Tight spacing between label and input) -->
             <div class="form-group">
               <label for="full-name">Full Name</label>
-              <input 
-                type="text" 
-                id="full-name" 
-                name="name" 
-                required 
-                aria-required="true" 
+              <input
+                type="text"
+                id="full-name"
+                name="name"
+                required
+                aria-required="true"
+                aria-invalid="false"
+                aria-describedby="name-error"
               />
+              <span id="name-error" class="form-error" role="alert" aria-live="polite"></span>
             </div>
 
             <div class="form-group">
               <label for="email-address">Email Address</label>
-              <input 
-                type="email" 
-                id="email-address" 
-                name="email" 
-                required 
+              <input
+                type="email"
+                id="email-address"
+                name="email"
+                required
                 aria-required="true"
-                aria-invalid="true"
+                aria-invalid="false"
                 aria-describedby="email-error"
               />
-              <!-- ACCESSIBLE ERROR STATE -->
-              <span id="email-error" class="form-error" role="alert">
-                <strong>Error:</strong> Please enter a valid email address (e.g., user@example.com).
-              </span>
+              <span id="email-error" class="form-error" role="alert" aria-live="polite"></span>
             </div>
 
             <div class="form-group">
               <label for="message">Your Message</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="5" 
-                required 
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
                 aria-required="true"
+                aria-invalid="false"
+                aria-describedby="message-error"
               ></textarea>
+              <span id="message-error" class="form-error" role="alert" aria-live="polite"></span>
             </div>
 
-            <!-- GESTALT: SIMILARITY (Uses consistent .btn-primary visual styling) -->
             <button type="submit" class="btn-primary">Submit Message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </fieldset>
         </form>
       </section>
@@ -93,7 +96,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <p> 2026 Benjamin Crawford.</p>
+      <p>&copy; 2026 Benjamin Crawford.</p>
     </footer>
   </div>
 
